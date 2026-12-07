@@ -79,6 +79,12 @@ To install *tenacity*, simply:
 Examples
 ----------
 
+Run it now, within your browser:
+
+.. image:: https://env.now/badges/run-now.svg
+   :target: https://env.now/bash+python/gh/jd/tenacity?entrypoint=bootup.run
+   :alt: Run now on env.now
+
 Basic Retry
 ~~~~~~~~~~~
 

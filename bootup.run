@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+python3 - <<'PY'
+from tenacity import retry, stop_after_attempt, wait_none
+
+attempt = 0
+
+
+@retry(stop=stop_after_attempt(3), wait=wait_none())
+def task():
+    global attempt
+    attempt += 1
+    print('Attempt', attempt)
+    if attempt < 3:
+        raise ValueError('Demonstration failure')
+    return 'Success on third attempt'
+
+
+print(task())
+PY
